@@ -20,8 +20,3 @@ def choix_contenu(emotion) :
         return tab_confort[randint(0,len(tab_confort))]   #tab_confort est un tableau contenant tous 
                                                           #les contenus de la BD déstinés à au confort
     
-    
-
-tab_anxiete = ["musique joyeuse", "citation optimiste", "image apaisante"]    
-
-choix_contenu("anxiete")
