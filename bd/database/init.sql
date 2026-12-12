@@ -53,4 +53,25 @@ CREATE TABLE images (
     FOREIGN KEY (id_contenu, type_contenu)
         REFERENCES contenu (id_contenu, type_contenu) ON DELETE CASCADE
 );
+
+CREATE TABLE feedback (
+    id_feedback   SERIAL PRIMARY KEY,
+    id_contenu    INTEGER NOT NULL REFERENCES contenu(id_contenu) ON DELETE CASCADE,
+    id_emotion    INTEGER REFERENCES emotion(id_emotion) ON DELETE SET NULL,
+    est_utile     BOOLEAN NOT NULL,
+    date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE preferences (
+    id_preference      SERIAL PRIMARY KEY,
+    code_utilisateur   VARCHAR(100) NOT NULL UNIQUE DEFAULT 'default',
+    types_favoris      TEXT[] NOT NULL DEFAULT ARRAY['musique', 'citation', 'image'],
+    types_exclus       TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+    eviter_repetitions BOOLEAN NOT NULL DEFAULT TRUE,
+    date_maj           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO preferences (code_utilisateur)
+VALUES ('default')
+ON CONFLICT (code_utilisateur) DO NOTHING;
  
