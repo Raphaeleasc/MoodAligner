@@ -1,0 +1,38 @@
+body 
+{background-color: #EDE8D0;}
+
+#enthousiasm
+{stroke: #f6e46e;
+ stroke-dasharray: 210 640;
+ transform: rotate(-90deg);
+ transform-origin: 200px 200px;
+}
+
+#confort
+{stroke: #92dc8c;
+ stroke-dasharray: 210 640; 
+ transform: rotate(0deg);
+ transform-origin: 200px 200px;
+}
+
+#déprime
+{stroke: #6573ee;
+ stroke-dasharray: 210 640; 
+ transform: rotate(90deg);
+ transform-origin: 200px 200px;
+}
+
+#anxiété
+{
+    stroke: #eb6f64;
+    stroke-dasharray: 210 640; 
+    transform: rotate(180deg);
+    transform-origin: 200px 200px;;
+}
+
+text
+{
+    fill: black;
+    font-size: 20px; 
+    font-style: italic; 
+}
