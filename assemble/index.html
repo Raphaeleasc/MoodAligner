@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoodAligner</title>
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="../img/stirner.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="accueil">
+
+    <header>
+        <strong>MoodAligner</strong>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#information">Information</a>
+            <a href="MoodAlignerQuestionnaire.html">Questionnaire</a>
+        </nav>
+    </header>
+
+    <!-- Accueil -->
+    <section class="page" id="page-accueil">
+        <main>
+            <div>
+                <h1>MoodAligner</h1>
+                <p>Agir avec vous, pour vous</p>
+                <button id="commencer" class="bouton-commencer">On commence !</button>
+            </div>
+        </main>
+
+    <!-- Roue : cachée jusqu'au clic sur "On commence !" -->
+    <div id="roue" hidden>
+
+    <svg id="valence" viewBox="-90 -90 580 580" width="580" fill="none" stroke-width="70" text-anchor="middle">
+
+        <g class="quart" id="enthousiasm" data-angle="-90">
+            <circle cx="200" cy="200" r="135" stroke="#f6e46e" transform="rotate(-90 200 200)"/>
+            <text class="emotion" x="295" y="108">Enthousiasme</text>
+        </g>
+        <g class="quart" id="confort" data-angle="0">
+            <circle cx="200" cy="200" r="135" stroke="#92dc8c" transform="rotate(0 200 200)"/>
+            <text class="emotion" x="295" y="298">Confort</text>
+        </g>
+        <g class="quart" id="déprime" data-angle="90">
+            <circle cx="200" cy="200" r="135" stroke="#6573ee" transform="rotate(90 200 200)"/>
+            <text class="emotion" x="105" y="298">Déprime</text>
+        </g>
+        <g class="quart" id="anxiété" data-angle="180">
+            <circle cx="200" cy="200" r="135" stroke="#eb6f64" transform="rotate(180 200 200)"/>
+            <text class="emotion" x="105" y="108">Anxiété</text>
+        </g>
+
+        <g id="tranches"></g>
+
+        <circle id="centre" cx="200" cy="200" r="100" fill="transparent"/>
+
+        <g id="texte-centre" pointer-events="none">
+            <text class="titre fixe" x="200" y="188">AUJOURD’HUI</text>
+            <text class="question fixe" x="200" y="222">comment ça va ?</text>
+        </g>
+
+    </svg>
+
+    <section id="contenu">
+        <h2>Quel type de contenu t’intéresserait ?</h2>
+        <p class="sous-titre">On te propose quelque chose qui te ressemble aujourd’hui.</p>
+
+        <details id="menu">
+            <summary id="format-choisi">Choisir un format</summary>
+            <button class="option"><em>Citation</em><span>quelques mots</span></button>
+            <button class="option"><em>Vidéo</em><span>2 à 10 min</span></button>
+            <button class="option"><em>Roman</em><span>pour s’évader longtemps</span></button>
+            <button class="option"><em>Nouvelle</em><span>une histoire courte</span></button>
+            <button class="option"><em>Image</em><span>juste regarder</span></button>
+        </details>
+
+        <button id="valider" disabled>Voir ma suggestion</button>
+    </section>
+    </div>
+    </section>
+
+    <!-- Information -->
+    <section class="page" id="page-information">
+        <main>
+             <h1>Réglement</h1>
+             <p id="reglement">« Un cercle d'humeur vous sera proposé et vous devez sélectionner votre humeur, ensuite, du contenu adaptatif vous sera proposé par MoodAligner. »</p>
+        </main>
+        <footer>
+            <div class="credits">
+                <h3>Crédits</h3>
+                <div class="credits-box">
+                    <h4>Développeur Back-end </h4>
+                    <ul>
+                        <li>Jayache</li>
+                        <li>Lionel</li>
+                        <li>Raphael</li>
+                        <li>Lilian</li>
+                    </ul>
+                </div>
+                <div class="credits-box">
+                    <h4>Développeur Front-end </h4>
+                    <ul>
+                        <li>Sofiane</li>
+                        <li>Anushka</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+<script>
+
+    // Affiche la page du lien cliqué : #accueil ou #information
+    function afficherPage() {
+        document.body.dataset.page = location.hash.slice(1) || "accueil";
+    }
+    window.addEventListener("hashchange", afficherPage);
+    afficherPage();
+
+    // Clic sur "On commence !" : la roue apparaît à la place du bouton
+    const commencer = document.getElementById("commencer");
+    commencer.addEventListener("click", () => {
+        document.getElementById("roue").hidden = false;
+        commencer.hidden = true;
+    });
+
+    // Roue des humeurs
+
+    const cercle = document.getElementById("valence");
+    const centre = document.getElementById("centre");
+    const tranches = document.getElementById("tranches");
+    const texteCentre = document.getElementById("texte-centre");
+    const quarts = document.querySelectorAll(".quart");
+    const contenu = document.getElementById("contenu");
+    const menu = document.getElementById("menu");
+    const formatChoisi = document.getElementById("format-choisi");
+    const valider = document.getElementById("valider");
+
+    let emotion = null;
+    let format = null;
+
+    const intro = texteCentre.innerHTML;
+
+    const mots = {
+        "enthousiasm": ["alerte", "excité", "énergique", "enthousiaste", "gai", "euphorique", "ravi", "content"],
+        "confort":     ["serein", "comblé", "à l'aise", "calme", "détendu", "tranquille", "somnolent", "ralenti"],
+        "déprime":     ["fatigué", "ennuyé", "léthargique", "morose", "triste", "déprimé", "malheureux", "abattu"],
+        "anxiété":     ["découragé", "contrarié", "mal à l'aise", "anxieux", "tendu", "effrayé", "alarmé", "agité"],
+    };
+
+    function survoler(quartSurvole) {
+        quarts.forEach(q => q.classList.toggle("active", q === quartSurvole));
+    }
+
+    function afficherTexte(titre, couleur, question, quandRevenir) {
+        texteCentre.innerHTML = `
+            <text class="titre nom" x="200" y="178" style="fill: ${couleur}">${titre.toUpperCase()}</text>
+            <text class="question" x="200" y="210">${question}</text>
+            <text class="revenir" x="200" y="240">↶ revenir</text>`;
+        texteCentre.querySelector(".revenir").addEventListener("click", quandRevenir);
+    }
+
+    function montrerContenu() {
+        format = null;
+        formatChoisi.textContent = "Choisir un format";
+        menu.open = false;
+        valider.disabled = true;
+        cercle.classList.add("petit");
+        contenu.classList.add("visible");
+    }
+
+    function cacherContenu() {
+        cercle.classList.remove("petit");
+        contenu.classList.remove("visible");
+    }
+
+    function fermer() {
+        if (tranches.innerHTML === "") return;
+
+        cacherContenu();
+        tranches.innerHTML = "";
+        tranches.classList.remove("selection");
+        texteCentre.innerHTML = intro;
+        cercle.classList.remove("choix");
+        quarts.forEach(q => q.classList.remove("ouvert"));
+        emotion = null;
+    }
+
+    function ouvrir(quart) {
+        fermer();
+        quart.classList.add("ouvert");
+        cercle.classList.add("choix");
+
+        const angle = Number(quart.dataset.angle);
+        const couleur = quart.querySelector("circle").getAttribute("stroke");
+        const nom = quart.querySelector("text").textContent;
+
+        const montrerQuart = () => {
+            cacherContenu();
+            tranches.classList.remove("selection");
+            afficherTexte(nom, couleur, "c’est à dire ?", fermer);
+        };
+
+        const choisirTranche = (tranche, mot) => {
+            tranches.classList.add("selection");
+            tranches.querySelectorAll(".tranche").forEach(t => t.classList.toggle("choisie", t === tranche));
+            afficherTexte(mot, couleur, "c’est bien ça ?", montrerQuart);
+            emotion = mot;
+            montrerContenu();
+        };
+
+        montrerQuart();
+
+        const aGauche = angle >= 90;
+
+        mots[quart.id].forEach((mot, i) => {
+            const placement = aGauche
+                ? `text-anchor="end" transform="rotate(5.625 200 200) rotate(180 388 200)"`
+                : `text-anchor="start" transform="rotate(5.625 200 200)"`;
+
+            tranches.insertAdjacentHTML("afterbegin", `
+                <g class="tranche" style="--debut: ${angle}deg; --angle: ${angle + i * 11.25}deg; animation-delay: ${i * 30}ms">
+                    <circle cx="200" cy="200" r="140" pathLength="360" stroke="${couleur}" stroke-opacity="${1 - i * 0.09}"/>
+                    <text class="mot" x="388" y="200" ${placement}>${mot}</text>
+                </g>`);
+
+            const tranche = tranches.firstElementChild;
+            tranche.addEventListener("click", () => choisirTranche(tranche, mot));
+        });
+    }
+
+    quarts.forEach(q => {
+        q.addEventListener("mouseenter", () => survoler(q));
+        q.addEventListener("click", () => ouvrir(q));
+    });
+
+    cercle.addEventListener("mouseleave", () => survoler(null));
+    centre.addEventListener("mouseenter", () => survoler(null));
+    centre.addEventListener("click", fermer);
+
+    document.querySelectorAll(".option").forEach(option => {
+        option.addEventListener("click", () => {
+            format = option.querySelector("em").textContent;
+            formatChoisi.textContent = format;
+            menu.open = false;
+            valider.disabled = false;
+        });
+    });
+
+    valider.addEventListener("click", () => {
+        console.log("Suggestion pour :", emotion, "/", format);
+    });
+
+</script>
+</body>
+</html>
