@@ -72,12 +72,11 @@
             <summary id="format-choisi">Choisir un format</summary>
             <button class="option"><em>Citation</em><span>quelques mots</span></button>
             <button class="option"><em>Vidéo</em><span>2 à 10 min</span></button>
-            <button class="option"><em>Roman</em><span>pour s’évader longtemps</span></button>
-            <button class="option"><em>Nouvelle</em><span>une histoire courte</span></button>
             <button class="option"><em>Image</em><span>juste regarder</span></button>
         </details>
 
         <button id="valider" disabled>Voir ma suggestion</button>
+        <video id="lecteur" controls hidden></video>
     </section>
     </div>
     </section>
@@ -138,6 +137,7 @@
     const menu = document.getElementById("menu");
     const formatChoisi = document.getElementById("format-choisi");
     const valider = document.getElementById("valider");
+    const lecteur = document.getElementById("lecteur");
 
     let emotion = null;
     let format = null;
@@ -163,7 +163,13 @@
         texteCentre.querySelector(".revenir").addEventListener("click", quandRevenir);
     }
 
+    function cacherLecteur() {
+        lecteur.pause();
+        lecteur.hidden = true;
+    }
+
     function montrerContenu() {
+        cacherLecteur();
         format = null;
         formatChoisi.textContent = "Choisir un format";
         menu.open = false;
@@ -173,6 +179,7 @@
     }
 
     function cacherContenu() {
+        cacherLecteur();
         cercle.classList.remove("petit");
         contenu.classList.remove("visible");
     }
@@ -247,11 +254,13 @@
             formatChoisi.textContent = format;
             menu.open = false;
             valider.disabled = false;
+            cacherLecteur();
         });
     });
 
     valider.addEventListener("click", () => {
         console.log("Suggestion pour :", emotion, "/", format);
+        if (format === "Vidéo") lecteur.hidden = false;
     });
 
 </script>
