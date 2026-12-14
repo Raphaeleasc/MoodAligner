@@ -90,7 +90,7 @@ SELECT id_contenu, url_image
 FROM (
     VALUES
     ('Coucher de soleil', 'images/coucher-soleil.jpg'),
-    ('Orage violent', 'img/orage.jpg'),
+    ('Orage violent', 'images/orage.jpg'),
     ('Forêt paisible', 'images/foret.jpg'),
     ('Ville nocturne', 'images/ville-nocturne.jpg'),
     ('Paysage pluvieux', 'images/pluie.jpg'),
