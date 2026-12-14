@@ -18,7 +18,7 @@ def choix_contenu(emotion) :
                                                    
     else : #On part du principe qu'il ne peut pas y avoir d'erreur dans la saisie de l'émotion attendu qu'on clique sur une roue
         return tab_confort[randint(0,len(tab_confort)-1)]   #tab_confort est un tableau contenant tous 
-                                                          #les contenus de la BD déstinés à au confort
+                                                          #les contenus de la BD déstinés au confort
     
     
 
